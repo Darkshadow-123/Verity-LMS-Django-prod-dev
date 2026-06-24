@@ -1,0 +1,41 @@
+from rest_framework import viewsets
+
+from .models import School
+from .serializers import SchoolSerializer
+from .permissions import IsAdminOnly
+
+
+print("<!---- Initializing School Views... ----!>")
+class SchoolViewSet(
+    viewsets.ModelViewSet
+):
+
+    queryset = School.objects.all()
+
+    serializer_class = (
+        SchoolSerializer
+    )
+
+    permission_classes = [
+        IsAdminOnly
+    ]
+
+    search_fields = [
+        "school_name",
+        "school_code",
+        "city",
+        "state",
+    ]
+
+    filterset_fields = [
+        "city",
+        "district",
+        "state",
+        "is_active",
+    ]
+
+    ordering_fields = [
+        "school_name",
+        "created_at",
+    ]
+print("<!---- Initializing School Views!!! ----!>")

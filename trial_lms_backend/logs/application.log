@@ -1,0 +1,225 @@
+INFO 2026-06-23 17:55:18,609 autoreload Watching for file changes with StatReloader
+INFO 2026-06-23 17:56:14,643 autoreload C:\Users\RUSTIN\Desktop\trial-lms\trial_lms_backend\config\settings\base.py changed, reloading.
+INFO 2026-06-23 17:56:15,251 autoreload Watching for file changes with StatReloader
+ERROR 2026-06-23 17:56:32,433 log Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\deprecation.py", line 308, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\http\request.py", line 205, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+ERROR 2026-06-23 17:56:32,699 log Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\deprecation.py", line 308, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\http\request.py", line 205, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+ERROR 2026-06-23 17:56:37,046 log Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\deprecation.py", line 308, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\http\request.py", line 205, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+ERROR 2026-06-23 17:57:21,746 log Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\deprecation.py", line 308, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\http\request.py", line 205, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+ERROR 2026-06-23 17:58:15,793 log Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\deprecation.py", line 308, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\http\request.py", line 205, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+INFO 2026-06-23 17:58:53,545 autoreload C:\Users\RUSTIN\Desktop\trial-lms\trial_lms_backend\config\settings\base.py changed, reloading.
+INFO 2026-06-23 17:58:54,164 autoreload Watching for file changes with StatReloader
+ERROR 2026-06-23 17:59:06,692 log Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\deprecation.py", line 308, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\http\request.py", line 205, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+ERROR 2026-06-23 17:59:09,350 log Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\deprecation.py", line 308, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\http\request.py", line 205, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+ERROR 2026-06-23 17:59:09,540 log Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\deprecation.py", line 308, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\http\request.py", line 205, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+INFO 2026-06-23 17:59:41,435 autoreload C:\Users\RUSTIN\Desktop\trial-lms\trial_lms_backend\config\settings\base.py changed, reloading.
+INFO 2026-06-23 17:59:41,975 autoreload Watching for file changes with StatReloader
+ERROR 2026-06-23 17:59:45,097 log Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\deprecation.py", line 308, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\http\request.py", line 205, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+ERROR 2026-06-23 17:59:46,062 log Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\deprecation.py", line 308, in __call__
+    response = self.process_request(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\http\request.py", line 205, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+INFO 2026-06-23 18:00:07,455 autoreload C:\Users\RUSTIN\Desktop\trial-lms\trial_lms_backend\config\settings\development.py changed, reloading.
+INFO 2026-06-23 18:00:08,088 autoreload Watching for file changes with StatReloader
+ERROR 2026-06-23 18:01:40,869 log Internal Server Error: /admin/content_management/chapter/
+Traceback (most recent call last):
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\backends\sqlite3\base.py", line 359, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: academics_subject.created_at
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\contrib\admin\options.py", line 710, in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\views\decorators\cache.py", line 80, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\contrib\admin\sites.py", line 247, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\contrib\admin\options.py", line 1982, in changelist_view
+    cl = self.get_changelist_instance(request)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\contrib\admin\options.py", line 857, in get_changelist_instance
+    return ChangeList(
+        request,
+    ...<12 lines>...
+        self.search_help_text,
+    )
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\contrib\admin\views\main.py", line 142, in __init__
+    self.queryset = self.get_queryset(request)
+                    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\contrib\admin\views\main.py", line 533, in get_queryset
+    ) = self.get_filters(request)
+        ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\contrib\admin\views\main.py", line 203, in get_filters
+    spec = field_list_filter_class(
+        field,
+    ...<4 lines>...
+        field_path=field_path,
+    )
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\contrib\admin\filters.py", line 217, in create
+    return list_filter_class(
+        field, request, params, model, model_admin, field_path=field_path
+    )
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\contrib\admin\filters.py", line 232, in __init__
+    self.lookup_choices = self.field_choices(field, request, model_admin)
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\contrib\admin\filters.py", line 273, in field_choices
+    return field.get_choices(include_blank=False, ordering=ordering)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\models\fields\__init__.py", line 1082, in get_choices
+    (choice_func(x), str(x)) for x in qs
+                                      ^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\models\query.py", line 390, in __iter__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\models\query.py", line 2000, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\models\query.py", line 95, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\models\sql\compiler.py", line 1624, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\utils.py", line 94, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\RUSTIN\Desktop\trial-lms\trial_lms\Lib\site-packages\django\db\backends\sqlite3\base.py", line 359, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such column: academics_subject.created_at
+INFO 2026-06-23 18:05:00,811 autoreload C:\Users\RUSTIN\Desktop\trial-lms\trial_lms_backend\content_management\admin.py changed, reloading.
+INFO 2026-06-23 18:05:01,383 autoreload Watching for file changes with StatReloader
