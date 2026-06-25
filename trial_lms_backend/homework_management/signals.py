@@ -1,16 +1,33 @@
-from django.db.models.signals import post_save
+"""
+homework_management/signals.py
+
+Signals should be lightweight.
+
+Responsibilities:
+
+HomeworkSubmission
+        ↓
+Queue Celery Tasks
+
+Never execute expensive logic
+inside signals.
+"""
+
+from django.db import transaction
+
+from django.db.models.signals import (
+    post_save
+)
+
 from django.dispatch import receiver
 
 from homework_management.models import (
     HomeworkSubmission
 )
 
-from homework_management.services.report_service import (
-    refresh_homework_report
-)
-
-from analytics_performance.services.dashboard_service import (
-    refresh_student_dashboard
+from homework_management.tasks import (
+    process_homework_submission,
+    process_homework_grading
 )
 
 
@@ -25,14 +42,26 @@ def homework_submission_saved(
     **kwargs
 ):
     """
-    Refresh homework reports and student dashboard
-    whenever homework is submitted or graded.
+    Triggered whenever a homework
+    submission is created or updated.
     """
 
-    refresh_homework_report(
-        instance.homework
-    )
+    if created:
 
-    refresh_student_dashboard(
-        instance.student
-    )
+        transaction.on_commit(
+            lambda:
+            process_homework_submission.delay(
+                instance.id
+            )
+        )
+
+        return
+
+    if instance.status == "GRADED":
+
+        transaction.on_commit(
+            lambda:
+            process_homework_grading.delay(
+                instance.id
+            )
+        )

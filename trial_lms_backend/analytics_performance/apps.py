@@ -7,3 +7,5 @@ class AnalyticsPerformanceConfig(AppConfig):
     def ready(self):
 
         import analytics_performance.signals
+
+        print("<!---- Analytics & Performance App is Running !!!----!>")

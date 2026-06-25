@@ -1,3 +1,14 @@
+"""
+analytics_performance/signals.py
+
+Signals should only enqueue tasks.
+
+Heavy analytics logic belongs
+inside Celery workers.
+"""
+
+from django.db import transaction
+
 from django.db.models.signals import (
     post_save
 )
@@ -17,17 +28,16 @@ from analytics_performance.models import (
     ResultReport
 )
 
-from analytics_performance.services.dashboard_service import (
-    refresh_student_dashboard
+from analytics_performance.tasks import (
+    generate_result_report,
+    generate_performance_history,
+    refresh_student_dashboard_task,
+    refresh_class_dashboard_task
 )
 
-from analytics_performance.services.class_dashboard_service import (
-    refresh_class_dashboard
-)
-
-from analytics_performance.services.performance_service import (
-    create_performance_history
-)
+#================================
+# Assessment Submission Signal
+#================================
 
 @receiver(
     post_save,
@@ -39,39 +49,27 @@ def assessment_submitted(
     created,
     **kwargs
 ):
+    """
+    Assessment submitted.
+
+    Queue analytics pipeline.
+    """
 
     if not created:
         return
 
-    refresh_student_dashboard(
-        instance.student
+    transaction.on_commit(
+        lambda:
+        generate_result_report.delay(
+            instance.id
+        )
     )
 
-@receiver(
-    post_save,
-    sender=ResultReport
-)
-def report_created(
-    sender,
-    instance,
-    created,
-    **kwargs
-):
-
-    if not created:
-        return
-
-    create_performance_history(
-        instance
-    )
-
-    refresh_class_dashboard(
-        instance.grade,
-        instance.subject
-    )
+#================================
+# Module Progress Signal
+#================================
 
 
-## Refresh after module completion
 @receiver(
     post_save,
     sender=ModuleProgress
@@ -79,18 +77,26 @@ def report_created(
 def module_completed(
     sender,
     instance,
-    created,
     **kwargs
 ):
+    """
+    Refresh dashboard when
+    module completed.
+    """
 
     if not instance.is_completed:
         return
 
-    refresh_student_dashboard(
-        instance.student
+    transaction.on_commit(
+        lambda:
+        refresh_student_dashboard_task.delay(
+            instance.student.id
+        )
     )
 
-##Refresh After Lesson Completion
+#================================
+# Lesson Completion Signal
+#================================
 
 @receiver(
     post_save,
@@ -101,10 +107,18 @@ def lesson_completed(
     instance,
     **kwargs
 ):
+    """
+    Refresh dashboard when
+    lesson completed.
+    """
 
     if not instance.is_completed:
         return
 
-    refresh_student_dashboard(
-        instance.student
+    transaction.on_commit(
+        lambda:
+        refresh_student_dashboard_task.delay(
+            instance.student.id
+        )
     )
+

@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'homework_management',
     'analytics_performance',
     'audit_logs',
+    'notifications',
 ]
 
 ## Common Middleware configuration
@@ -213,7 +214,7 @@ LOGGING = {
 CACHES = {
     "default": {
         "BACKEND": "django_redis.cache.RedisCache",
-        "LOCATION": "redis://127.0.0.1:6379/1",
+        "LOCATION": "redis://127.0.0.1:6380/1",
         "OPTIONS": {
             "CLIENT_CLASS":
                 "django_redis.client.DefaultClient",
@@ -227,11 +228,11 @@ CACHES = {
 # --------------------------------------------------
 
 CELERY_BROKER_URL = (
-    "redis://127.0.0.1:6379/0"
+    "redis://127.0.0.1:6380/0"
 )
 
 CELERY_RESULT_BACKEND = (
-    "redis://127.0.0.1:6379/0"
+    "redis://127.0.0.1:6380/0"
 )
 
 CELERY_ACCEPT_CONTENT = [
@@ -249,3 +250,52 @@ CELERY_RESULT_SERIALIZER = (
 CELERY_TIMEZONE = (
     "UTC"
 )
+
+# =====================================================
+# Queue Routing
+# =====================================================
+
+CELERY_TASK_ROUTES = {
+
+    "assessment_management.tasks.*": {
+        "queue": "assessment"
+    },
+
+    "analytics_performance.tasks.*": {
+        "queue": "analytics"
+    },
+
+    "content_management.tasks.*": {
+        "queue": "content"
+    },
+
+    "homework_management.tasks.*": {
+        "queue": "homework"
+    },
+
+    "notifications.tasks.*": {
+        "queue": "notifications"
+    },
+}
+
+# ==================================================
+# Celery BEAT Schedule
+# ==================================================
+
+from celery.schedules import crontab
+
+
+CELERY_BEAT_SCHEDULE = {
+
+    "homework-reminders": {
+
+        "task":
+            "notifications.tasks.queue_homework_reminders",
+
+        "schedule":
+            crontab(
+                minute=0,
+                hour="*/6"
+            ),
+    },
+}

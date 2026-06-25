@@ -13,3 +13,5 @@ class HomeworkManagementConfig(
     def ready(self):
 
         import homework_management.signals
+
+        print("<!---- Homework Management App is Running !!!----!>")
