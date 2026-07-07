@@ -1,4 +1,5 @@
 from rest_framework import viewsets
+from rest_framework.permissions import AllowAny
 
 from .models import School
 from .serializers import SchoolSerializer
@@ -16,9 +17,10 @@ class SchoolViewSet(
         SchoolSerializer
     )
 
-    permission_classes = [
-        IsAdminOnly
-    ]
+    def get_permissions(self):
+        if self.action in ['list', 'retrieve']:
+            return [AllowAny()]
+        return [IsAdminOnly()]
 
     search_fields = [
         "school_name",

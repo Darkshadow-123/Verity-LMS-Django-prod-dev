@@ -2,6 +2,7 @@ from django.contrib.auth.password_validation import validate_password
 
 from rest_framework import serializers
 
+from schools.models import School, SchoolUser
 from .models import User
 
 
@@ -12,10 +13,21 @@ class UserSerializer(serializers.ModelSerializer):
     - User listing
     """
 
-    school_name = serializers.CharField(
-        source="school.school_name",
-        read_only=True
-    )
+    school = serializers.SerializerMethodField()
+
+    school_name = serializers.SerializerMethodField()
+    
+    def get_school(self, obj):
+        school_user = obj.schooluser_set.first()
+        if school_user:
+            return school_user.school.id
+        return None
+
+    def get_school_name(self, obj):
+        school_user = obj.schooluser_set.first()
+        if school_user:
+            return school_user.school.school_name
+        return None
 
     class Meta:
         model = User
@@ -54,6 +66,12 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     confirm_password = serializers.CharField(
         write_only=True
+    )
+    
+    school = serializers.PrimaryKeyRelatedField(
+        queryset=School.objects.all(),
+        write_only=True,
+        required=False
     )
 
     class Meta:
@@ -97,17 +115,27 @@ class RegisterSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
 
         validated_data.pop(
-            "confirm_password"
+            "confirm_password", None
         )
 
         password = validated_data.pop(
             "password"
+        )
+        
+        school = validated_data.pop(
+            "school", None
         )
 
         user = User.objects.create_user(
             password=password,
             **validated_data
         )
+        
+        if school:
+            SchoolUser.objects.create(
+                user=user,
+                school=school
+            )
 
         return user
 
