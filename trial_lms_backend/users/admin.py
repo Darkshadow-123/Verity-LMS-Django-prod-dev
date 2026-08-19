@@ -8,6 +8,7 @@ from .models import User
 class SchoolUserInline(admin.TabularInline):
     model = SchoolUser
     extra = 1
+    max_num = 1
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
@@ -16,6 +17,8 @@ class UserAdmin(BaseUserAdmin):
     list_display = (
         "email",
         "role",
+        "phone_number",
+        "is_verified",
         "is_active",
         "is_staff",
         "created_at",
@@ -24,7 +27,8 @@ class UserAdmin(BaseUserAdmin):
     search_fields = (
         "email",
         "username",
-        "role"
+        "role",
+        "phone_number",
     )
 
     list_filter = (
@@ -34,3 +38,29 @@ class UserAdmin(BaseUserAdmin):
     )
 
     ordering = ("-created_at",)
+
+    fieldsets = (
+        (None, {"fields": ("email", "username", "password")}),
+        ("Personal info", {"fields": ("first_name", "last_name", "phone_number")}),
+        ("Permissions", {"fields": ("role", "is_verified", "is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
+    )
+
+    add_fieldsets = (
+        (
+            None,
+            {
+                "classes": ("wide",),
+                "fields": (
+                    "email",
+                    "username",
+                    "password1",
+                    "password2",
+                    "role",
+                    "phone_number",
+                    "is_verified",
+                    "is_active",
+                    "is_staff",
+                ),
+            },
+        ),
+    )

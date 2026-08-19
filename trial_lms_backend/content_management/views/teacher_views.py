@@ -71,9 +71,9 @@ class TeacherChapterViewSet(viewsets.ReadOnlyModelViewSet):
 
         ##Creating audit logs
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="CREATE",
-            module="CHAPTER",
+            object_type="CHAPTER",
             object_id=str(instance.id)
         )
     ##method to update chapter with audit_logs
@@ -85,9 +85,9 @@ class TeacherChapterViewSet(viewsets.ReadOnlyModelViewSet):
         chapter = serializer.save()
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="UPDATE",
-            module="CHAPTER",
+            object_type="CHAPTER",
             object_id=str(chapter.id)
         )
         
@@ -100,9 +100,9 @@ class TeacherChapterViewSet(viewsets.ReadOnlyModelViewSet):
         chapter = serializer.save()
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="UPDATE",
-            module="CHAPTER",
+            object_type="CHAPTER",
             object_id=str(chapter.id)
         ) 
     ##Method to remove chapter with audit logs
@@ -112,9 +112,9 @@ class TeacherChapterViewSet(viewsets.ReadOnlyModelViewSet):
     ):
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="DELETE",
-            module="CHAPTER",
+            object_type="CHAPTER",
             object_id=str(instance.id)
         )
 
@@ -168,9 +168,9 @@ class TeacherModuleViewSet(
 
         ##Creating audit logs
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="CREATE",
-            module="MODULE",
+            object_type="MODULE",
             object_id=str(module.id)
         )
     ##method to update module with audit_logs
@@ -182,9 +182,9 @@ class TeacherModuleViewSet(
         module = serializer.save()
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="UPDATE",
-            module="MODULE",
+            object_type="MODULE",
             object_id=str(module.id)
         )
         
@@ -197,9 +197,9 @@ class TeacherModuleViewSet(
         module = serializer.save()
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="UPDATE",
-            module="MODULE",
+            object_type="MODULE",
             object_id=str(module.id)
         ) 
     ##Method to remove chapter with audit logs
@@ -209,9 +209,9 @@ class TeacherModuleViewSet(
     ):
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="DELETE",
-            module="MODULE",
+            object_type="MODULE",
             object_id=str(instance.id)
         )
 
@@ -287,9 +287,9 @@ class TeacherLessonViewSet(
         )
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="CREATE",
-            module="LESSON",
+            object_type="LESSON",
             object_id=str(lesson.id),
             object_repr=lesson.title
         )
@@ -303,9 +303,9 @@ class TeacherLessonViewSet(
         lesson = serializer.save()
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="UPDATE",
-        module="LESSON",
+        object_type="LESSON",
             object_id=str(lesson.id)
         )
 
@@ -316,9 +316,9 @@ class TeacherLessonViewSet(
     ):
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="DELETE",
-            module="LESSON",
+            object_type="LESSON",
             object_id=str(instance.id)
         )
 

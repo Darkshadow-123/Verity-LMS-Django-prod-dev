@@ -34,6 +34,8 @@ class UserSerializer(serializers.ModelSerializer):
 
         fields = [
             "id",
+            "first_name",
+            "last_name",
             "email",
             "username",
             "role",
@@ -78,12 +80,15 @@ class RegisterSerializer(serializers.ModelSerializer):
         model = User
 
         fields = [
+            "first_name",
+            "last_name",
             "email",
             "username",
             "password",
             "confirm_password",
             "role",
             "phone_number",
+            "is_verified",
             "school",
         ]
 

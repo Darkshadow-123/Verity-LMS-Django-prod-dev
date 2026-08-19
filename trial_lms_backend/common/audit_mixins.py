@@ -15,7 +15,7 @@ class AuditLogMixin:
         instance = serializer.save()
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="CREATE",
             module=self.audit_module,
             object_id=str(instance.pk),
@@ -30,7 +30,7 @@ class AuditLogMixin:
         instance = serializer.save()
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="UPDATE",
             module=self.audit_module,
             object_id=str(instance.pk),
@@ -43,7 +43,7 @@ class AuditLogMixin:
     ):
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="DELETE",
             module=self.audit_module,
             object_id=str(instance.pk),

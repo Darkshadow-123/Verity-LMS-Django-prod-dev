@@ -30,6 +30,10 @@ from content_management.models import (
     ModuleProgress
 )
 
+from content_management.tasks import (
+    process_lesson_completion
+)
+
 from content_management.serializers import (
     ModuleSerializer,
     LessonContentSerializer,
@@ -109,7 +113,7 @@ class StudentModuleViewSet(
     ):
 
         create_audit_log(
-            request=request,
+            user=request.user,
             action="VIEW",
             object_type="MODULE_LIST",
             object_id=""
@@ -140,7 +144,7 @@ class StudentModuleViewSet(
         )
 
         create_audit_log(
-            request=request,
+            user=request.user,
             action="START",
             object_type="MODULE",
             object_id=str(module.id)
@@ -208,7 +212,7 @@ class StudentLessonViewSet(
         progress.save()
 
         create_audit_log(
-            request=request,
+            user=request.user,
             action="START",
             object_type="LESSON",
             object_id=str(lesson.id)
@@ -260,7 +264,7 @@ class LessonCompletionViewSet(
         )
 
         create_audit_log(
-            request=self.request,
+            user=self.request.user,
             action="START",
             object_type="LESSON",
             object_id=str(
@@ -299,20 +303,32 @@ class LessonCompletionViewSet(
 
         progress.is_completed = True
 
-        progress.completed_at = (
-            timezone.now()
-        )
+        now_time = timezone.now()
+        progress.completed_at = now_time
+        # Update last_accessed_at timestamp when module is completed
+        progress.last_accessed_at = now_time
+
+        # Calculate time spent reading the lesson (in minutes) if started_at timestamp exists
+        if completion.started_at:
+            delta = now_time - completion.started_at
+            progress.time_spent_minutes = max(1, int(delta.total_seconds() // 60))
 
         progress.save()
 
         create_audit_log(
-            request=request,
+            user=request.user,
             action="COMPLETE",
             object_type="LESSON",
             object_id=str(
                 completion.module.id
             )
         )
+
+        # Dispatch background Celery task to recalculate StudentDashboard analytics (completed_lessons, pending_lessons, completion_rate)
+        try:
+            process_lesson_completion.delay(str(completion.id))
+        except Exception as e:
+            print(f"<!---- Could not dispatch process_lesson_completion task: {e} ----!>")
 
         return Response({
             "message":
@@ -354,7 +370,7 @@ class LessonCompletionViewSet(
         progress.save()
 
         create_audit_log(
-            request=request,
+            user=request.user,
             action="UPDATE",
             object_type="MODULE_PROGRESS",
             object_id=str(progress.id)

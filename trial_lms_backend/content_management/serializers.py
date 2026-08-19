@@ -11,6 +11,8 @@ from .models import (
 print("<!---- Initializing content_management Serializers... ----!>")
 
 class ChapterSerializer(serializers.ModelSerializer):
+    grade_name = serializers.CharField(source="grade.name", read_only=True)
+    subject_name = serializers.CharField(source="subject.subject_name", read_only=True)
 
     class Meta:
         model = Chapter
@@ -34,6 +36,14 @@ class ChapterSerializer(serializers.ModelSerializer):
         return attrs
     
 class ModuleSerializer(serializers.ModelSerializer):
+    grade = serializers.UUIDField(source="chapter.grade_id", read_only=True)
+    subject = serializers.UUIDField(source="chapter.subject_id", read_only=True)
+    grade_name = serializers.CharField(source="chapter.grade.description", read_only=True)
+    subject_name = serializers.CharField(source="chapter.subject.subject_name", read_only=True)
+    chapter_name = serializers.CharField(source="chapter.title", read_only=True)
+    published_by_email = serializers.EmailField(source="published_by.email", read_only=True)
+    published_by_first_name = serializers.CharField(source="published_by.first_name", read_only=True)
+    published_by_last_name = serializers.CharField(source="published_by.last_name", read_only=True)
 
     class Meta:
         model = Module
@@ -67,6 +77,14 @@ class LessonContentSerializer(
         source="created_by.email",
         read_only=True
     )
+    created_by_first_name = serializers.CharField(
+        source="created_by.first_name",
+        read_only=True
+    )
+    created_by_last_name = serializers.CharField(
+        source="created_by.last_name",
+        read_only=True
+    )
 
     class Meta:
         model = LessonContent
@@ -80,6 +98,8 @@ class LessonContentSerializer(
             "pdf_file",
             "created_by",
             "created_by_email",
+            "created_by_first_name",
+            "created_by_last_name",
             "created_at",
             "updated_at",
         )

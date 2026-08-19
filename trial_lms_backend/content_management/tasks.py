@@ -198,17 +198,19 @@ def process_lesson_completion(
         LessonCompletion
     )
 
+    # Query completion record and prefetch related student and module models (module FK)
     completion = (
         LessonCompletion.objects
         .select_related(
             "student",
-            "lesson"
+            "module"
         )
         .get(
             pk=completion_id
         )
     )
 
+    # Trigger asynchronous update of StudentDashboard summary table
     refresh_student_dashboard_task.delay(
         completion.student_id
     )
